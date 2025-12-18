@@ -4,6 +4,7 @@ import { structureTool } from "sanity/structure";
 import { schema } from "./src/sanity/schemaTypes";
 import { presentationTool } from "sanity/presentation";
 import { resolve } from "./src/sanity/lib/resolve";
+import { seoMetaFields } from "sanity-plugin-seo";
 
 export default defineConfig({
   projectId: import.meta.env.PUBLIC_SANITY_PROJECT_ID,
@@ -14,6 +15,7 @@ export default defineConfig({
 	    resolve,
       previewUrl: location.origin,
     }),
+    seoMetaFields(),
   ],
   schema,
 });

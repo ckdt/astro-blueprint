@@ -3,11 +3,28 @@ import { defineField, defineType } from "sanity";
 
 export const postType = defineType({
   name: "post",
+  title: "Post",
   type: "document",
+  groups: [{
+    title: 'Main',
+    name: 'main',
+    default: true
+  },{
+    title: 'SEO',
+    name: 'seo'
+  }
+  ],
   fields: [
+     defineField({
+      title: "Seo",
+      name: "seo",
+      type: "seoMetaFields",
+      group: "seo",
+    }),
     defineField({
       name: "title",
       type: "string",
+      group: "main",
     }),
     defineField({
       name: "slug",
@@ -16,11 +33,13 @@ export const postType = defineType({
         source: "title",
         maxLength: 96,
       },
+      group: "main",
     }),
     defineField({
       name: "author",
       type: "reference",
       to: { type: "author" },
+      group: "main",
     }),
     defineField({
       name: "mainImage",
@@ -34,20 +53,24 @@ export const postType = defineType({
           type: "string",
           title: "Alternative Text",
         },
-      ],
+      ], 
+      group: "main",
     }),
     defineField({
       name: "categories",
       type: "array",
-      of: [{ type: "reference", to: { type: "category" } }],
+      of: [{ type: "reference", to: { type: "category" } }], 
+      group: "main",
     }),
     defineField({
       name: "publishedAt",
-      type: "datetime",
+      type: "datetime", 
+      group: "main",
     }),
     defineField({
       name: "body",
-      type: "blockContent",
+      type: "blockContent", 
+      group: "main",
     }),
   ],
 
